@@ -1,0 +1,28 @@
+# urls.txt — 公众号批量下载 URL 列表
+#
+# 一行一个 mp.weixin.qq.com/s/xxx 链接
+# 以 # 开头的行为注释，脚本会自动跳过
+# 空行也会跳过
+#
+# === 获取链接的 3 种方式 ===
+#
+# 方式 1（推荐 · 全量）：用 browser-act + mp.weixin.qq.com 后台 API
+#   详见 scripts/extract-urls.md
+#   一次性拿全所有历史文章 URL
+#
+# 方式 2（手动 · 小规模）：从 mp.weixin.qq.com 后台复制
+#   - 浏览器登录 https://mp.weixin.qq.com/
+#   - 进入「内容管理」→「已群发消息」
+#   - 一篇一篇点开 → 复制浏览器地址栏 URL
+#   - 或者用浏览器 Console 跑：
+#       const links = Array.from(document.querySelectorAll('a[href*="mp.weixin.qq.com/s"]')).map(a => a.href);
+#       console.log(links.join('\n'));
+#   - 把输出粘贴到本文件
+#
+# 方式 3（不推荐 · 仅 10 篇）：搜狗微信搜索
+#   - https://weixin.sogou.com/ 搜公众号名
+#   - 只能拿到最近 10 篇
+#
+# === 示例 ===
+# https://mp.weixin.qq.com/s/AbCdEfGhIjKlMnOpQrStUv
+# https://mp.weixin.qq.com/s/ZyXwVuTsRqPoNmLkJiHgFe
